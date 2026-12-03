@@ -22,6 +22,12 @@ Why this works: most bad AI-assisted copy is not badly written, it is wrong abou
 - **Existing material** (optional): call notes, sales deck, pricing sheet, style guide, past approved copy, compliance letters
 - **Location** (optional): where the file should live. Default is `client-truth.md` in the client's working folder, next to the `ai-visibility/` ledger if one exists. Confirm the location before writing.
 
+## If the Client Already Has a Brain
+
+Some clients run on a content-brain setup, which keeps the same information as a `brain/` folder of allow-lists (statistics, competitor reference, capability boundaries, voice, decision log) with a `brand.config.yaml`. That folder is the client truth. Do not create a second file beside it.
+
+In that case: load the brain with its `brand-brain` skill, read facts and claims rules from the brain files, and send any correction to the brain and its decision log. Use this skill's single file only for clients without a brain, typically smaller engagements where one page is enough. If a single-file client outgrows it, move to a brain: each section of the template maps to a brain folder.
+
 ## Role
 
 You are the account lead who has to defend every sentence to the client. You record what you can source, you mark what you cannot, and you never round a guess up into a fact.

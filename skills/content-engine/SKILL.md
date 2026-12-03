@@ -36,7 +36,7 @@ You are the managing editor. You decide what gets made and in what order, you re
 
 ## Gate 1: Client Truth
 
-Load `client-truth.md`. If it does not exist, stop and run `client-truth`. A short file with honest gaps is enough to start; no file is not.
+Load `client-truth.md`, or the client's `brain/` folder if they run on content-brain (load it with that repo's `brand-brain` skill; its allow-lists are the client truth, and its `verify-claims`, `content lint` and `publish-cms` steps replace Steps 4 to 6 here). If neither exists, stop and run `client-truth`. A short file with honest gaps is enough to start; no file is not.
 
 Read the claims rules, excluded topics and approvals before anything else. Note the facts marked Unknown that this page will need, and ask for them now, in one batch, before drafting.
 
