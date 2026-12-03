@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- AI visibility loop and content engine (4 fork-original skills, 2 agents, 1 script):
+  `client-truth`, `prompt-tracking`, `visibility-plan` and `content-engine`, the
+  `aeo-answer-researcher` and `aeo-claim-verifier` agents, and
+  `scripts/visibility_ledger.py` (stdlib only) with `tests/test_visibility_ledger.py`.
+  Adds what the audit skills lacked: a persistent prompt set with scored and unscored
+  prompts, an answer ledger with visibility and citation share over 7, 30 and 90 day
+  windows, a ranked Plan whose actions carry evidence and target prompts, and a
+  verified or unverified check after each action ships. The tracking model follows
+  the public conventions of AI visibility platforms; an optional adapter
+  (`skills/visibility-plan/references/jam-adapter.md`) maps it onto a connected Jam
+  workspace. No third-party code or text is included.
+- `aeo-audit`, `fanout-coverage`, `publish-and-track`, `write-content`, `content-brief`
+  and `bofu-playbook` now hand off to the new skills (client truth as the fact
+  reference, the ledger as the measurement baseline).
 - BOFU and off-site authority suite (9 fork-original skills):
   `bofu-keyword-research`, `bofu-landing-page`, `bofu-hub-pages`, `publish-and-track`,
   `authority-campaign` (with six tactic references), `video-seo`, `platform-seo`,

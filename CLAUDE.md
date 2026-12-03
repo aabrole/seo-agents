@@ -4,10 +4,10 @@
 
 This repository contains **Claude SEO**, a Tier 4 Claude Code skill for comprehensive
 SEO analysis across all industries. It follows the Agent Skills open standard and the
-3-layer architecture (directive, orchestration, execution). 69 sub-skills (21 core +
+3-layer architecture (directive, orchestration, execution). 73 sub-skills (21 core +
 1 orchestrator + 1 framework integration + 2 extension mirrors + 32 masterlist +
-12 fork originals), 28 agents (18 sub-agents: 15 core + 1 framework integration +
-2 extension mirrors; plus 10 GEO/AEO agents), and an extensible reference
+16 fork originals), 30 agents (18 sub-agents: 15 core + 1 framework integration +
+2 extension mirrors; plus 12 GEO/AEO agents), and an extensible reference
 system cover technical SEO, content quality,
 schema markup, image optimization, sitemap architecture, AI search optimization,
 local SEO (GBP, citations, reviews, map pack), maps intelligence, semantic topic
@@ -24,7 +24,7 @@ claude-seo/
   .claude-plugin/
     plugin.json                    # Plugin manifest (v2.2.4)
     marketplace.json               # Marketplace catalog for distribution
-  skills/                            # 69 sub-skills (auto-discovered)
+  skills/                            # 73 sub-skills (auto-discovered)
     seo/                           # Main orchestrator skill
       SKILL.md                     # Entry point, routing table, core rules
       references/                  # On-demand knowledge files (13 files)
@@ -65,7 +65,7 @@ claude-seo/
     seo-image-gen/              # AI image generation for SEO assets (extension mirror)
       SKILL.md
       references/                # Image gen reference files (7 files)
-  agents/                          # 28 agents: 18 seo-* subagents + 10 GEO/AEO (auto-discovered)
+  agents/                          # 30 agents: 18 seo-* subagents + 12 GEO/AEO (auto-discovered)
     seo-technical.md             # Crawlability, indexability, security
     seo-content.md               # E-E-A-T, readability, thin content
     seo-schema.md                # Structured data validation
@@ -86,7 +86,7 @@ claude-seo/
     seo-flow.md                  # FLOW framework integration
   hooks/                           # Quality gate hooks
     hooks.json                   # PostToolUse schema validation
-  scripts/                         # 53 Python execution scripts
+  scripts/                         # 54 Python execution scripts
     google_auth.py               # Credential management (OAuth, SA, API key, 4-tier detection)
     backlinks_auth.py            # Backlink API credential management (Moz, Bing)
     moz_api.py                   # Moz Link Explorer API (DA/PA, spam, domains, anchors)
@@ -138,6 +138,7 @@ claude-seo/
     consistency_check.py         # Reference-graph gate: dead refs, routing, lock, orphans
     release_sign.py              # SHA-256 manifest generator for release signing
     verify_release.py            # Verify checkout integrity against a release manifest
+    visibility_ledger.py         # AI visibility ledger: prompt set, answers, report, Plan with verify
     mobile_analysis.py           # Mobile rendering analysis (gitignored, dev-only)
   schema/                          # Schema.org JSON-LD templates
   extensions/                      # Optional add-on install helpers

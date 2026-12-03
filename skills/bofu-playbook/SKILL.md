@@ -173,3 +173,5 @@ Do not report vanity totals (total keywords tracked, total impressions across th
 ## Next Step
 
 Start with `seo-audit` and `seo-technical` for Step 2, and `bofu-keyword-research` in parallel. After the first batch ships, move to `publish-and-track` and the parallel channels.
+
+Before any copy is drafted, build the client's `client-truth` file. To run page production as a gated line (evidence brief, claim verification, effect check), use `content-engine`. To measure and work AI answers alongside rankings, add `prompt-tracking` and `visibility-plan`.

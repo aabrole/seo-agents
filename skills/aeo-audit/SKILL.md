@@ -249,5 +249,6 @@ User specifies mode via prompt (e.g., "run a quick AEO audit on acme.com"). If u
 
 - Not a replacement for traditional SEO audits (different objective — cite-ability vs. rank-ability). For keyword research, technical SEO, and on-page optimization, use a traditional SEO audit skill.
 - Not a content generator. It identifies gaps and suggests rewrites but does not produce finished copy.
-- Not a monitoring tool. It's a point-in-time audit. For ongoing monitoring, schedule it to re-run monthly and compare outputs.
+- Not a monitoring tool. It's a point-in-time audit. For ongoing monitoring, use `prompt-tracking`: it keeps a fixed prompt set and an answer ledger, and `claude-seo run visibility_ledger.py import-citation-test audit-data/live-citation.json` loads this audit's Phase 1 results as the first scan. Note that only the category and problem prompts count toward its visibility score; the name, comparison and alternative prompts name a brand, so they are tracked but unscored.
+- Not the plan of record. The 30-day action plan here is a starting list. `visibility-plan` turns recorded answers into ranked actions with evidence, target prompts and a verified check.
 - Not a guarantee of citation. AEO is probabilistic. The score measures whether the conditions for citation are met — not whether any specific query will cite the brand.
