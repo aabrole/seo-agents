@@ -10,7 +10,7 @@ Writes a complete SEO-optimized article. Four phases: research → content type 
 ## Input
 
 - **Topic or target keyword** (required)
-- *(Optional)* An existing content brief — skip the research phase if provided
+- *(Optional)* An existing content brief — skip the research phase if provided. If it is an evidence brief from `content-engine` (sources with ids and recorded facts), write only from those sources and keep the `[S1]` markers on factual sentences in the working draft so the claim verifier can check them
 - *(Optional)* Expert interview output from the `expert-interview` skill
 
 If no topic is given, ask for one before proceeding.
@@ -18,6 +18,8 @@ If no topic is given, ask for one before proceeding.
 ## Business context persistence
 
 Business context (audience, tone, language, brand voice, examples) shapes every article. Don't re-ask these questions every session.
+
+**If a `client-truth.md` exists for this client (see the `client-truth` skill), load it and skip the questions below.** It is the fuller record: facts with sources, claims rules, voice samples, and approvals. A fact the article needs that the file does not hold becomes `[CLIENT TO CONFIRM]`, never a guess.
 
 **First use**: ask 4-5 questions and save the answers somewhere persistent in your agent's environment. Use the safest default first:
 

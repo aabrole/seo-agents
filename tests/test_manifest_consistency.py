@@ -299,6 +299,7 @@ def test_skill_metadata_versions_match_plugin_json():
         "authority-campaign", "bofu-hub-pages", "bofu-keyword-research",
         "bofu-landing-page", "bofu-playbook", "platform-seo", "publish-and-track",
         "review-amplification", "video-seo",
+        "client-truth", "prompt-tracking", "visibility-plan", "content-engine",
     }
 
     plugin = json.loads(PLUGIN_JSON.read_text(encoding="utf-8"))

@@ -86,7 +86,7 @@ Apply the anti-slop rules from `improve-content` if available. Strip watermark a
 
 Do this **before** the fixes ship, or the work is unmeasurable.
 
-- **Citation baseline**: record, per stable branch, who is currently cited across the three surfaces. Re-run monthly. Movement here is the primary KPI, and it moves before traffic does.
+- **Citation baseline**: record, per stable branch, who is currently cited across the three surfaces. Re-run monthly. Movement here is the primary KPI, and it moves before traffic does. Add each stable branch as a tracked prompt in `prompt-tracking` and record the answers in its ledger, so the baseline and every re-run are comparable and each fix can be checked with `claude-seo run visibility_ledger.py plan verify`.
 - **Ahrefs Brand Radar** if the client has it: `brand-radar-mentions-overview` and `brand-radar-cited-pages` snapshot.
 - **GSC pattern to watch**: impressions climbing while clicks stay flat. That is fan-out pulling the site into answers without the click, and it is a **leading indicator of coverage working**, not a failure. Snapshot impressions, clicks, and CTR per target URL now so the pattern is legible later.
 - **Re-run cadence**: fan-out coverage re-check monthly, full re-observation quarterly or after any major AI Mode change.
@@ -126,4 +126,5 @@ Close with the three highest-leverage actions and what you expect to move first 
 - Whole cluster needs architecture, not patches? → `seo-cluster` or `topic-cluster-planning`
 - Want the citability score behind Step 4? → `geo-citability`
 - Need the client-facing AI visibility report? → `aeo-audit` or `geo-report`
+- Want the branches tracked over time and turned into ranked actions? → `prompt-tracking`, then `visibility-plan`
 - Page still will not move after coverage work? → `semantic-gap-analysis`

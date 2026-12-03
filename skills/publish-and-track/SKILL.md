@@ -37,7 +37,7 @@ Run these before the page goes live. Report each as pass, fix, or needs-human.
 4. **Social preview (Open Graph).** After the page is live, test the URL in a sharing debugger (Facebook Sharing Debugger, LinkedIn Post Inspector). Check og:url, og:title, og:description, and og:image. Re-scrape if the preview is empty or stale. Confirm the image is relevant and not obviously generated filler.
 5. **Above the fold.** The first screen has a relevant image, the keyword in the opening sentence, and enough specific detail that a visitor knows they are in the right place.
 6. **Copy hygiene.** Run any AI-assisted copy through `copy-watermark-hygiene` and `scripts/clean_copy.sh` if the client has asked for it. Remove invisible characters and tell-tale phrasing. Do not state or imply that copy was not AI-assisted unless that is true.
-7. **Facts.** Every number, quote, review, or credential on the page has a source or is flagged `[NEEDS SOURCE]` / `[CLIENT TO CONFIRM]`.
+7. **Facts.** Every number, quote, review, or credential on the page has a source or is flagged `[NEEDS SOURCE]` / `[CLIENT TO CONFIRM]`. If the client has a `client-truth.md` (see `client-truth`), check prices, guarantees, and regulated claims against it; the file wins over the draft.
 8. **Technical basics.** Indexable (no noindex), not blocked in robots.txt, canonical points to itself, page is in the XML sitemap, at least one internal link from the relevant hub, not an orphan. If several new pages share a problem, hand off to `seo-technical`.
 
 ## Step 2: Go Live
@@ -111,7 +111,8 @@ Run weekly, about 15 minutes:
 2. Flag pages by state: **new** (under 6 weeks, no action), **climbing** (leave alone), **plateau** (flat 6+ weeks at position 4-15, check CTR and consider a Step 7 item), **dropped** (down 5+ positions for 2 consecutive checks, check technical status and recent changes in the log), **stuck** (3-4 months, Step 7).
 3. Check GSC Pages and Performance reports for **new queries**: queries with real impressions that no page targets directly. Apply the rule: if an existing page already ranks within roughly positions 8-30 for a query it half answers, expand that page (hand off to `striking-distance`). If the query shows a distinct buying intent the page does not serve, or no page ranks, plan a new page (hand off to `bofu-keyword-research`).
 4. Look at the change log for rows whose check date has arrived and record results.
-5. Note anything that needs a human decision.
+5. If the page came from the visibility Plan, check AI answers as well as rankings: after the next scan in `prompt-tracking`, run `visibility_ledger.py plan verify <action id>` and record the verdict in the change log. A page can be cited by assistants before it ranks.
+6. Note anything that needs a human decision.
 
 ## Guardrails
 
@@ -141,3 +142,4 @@ Run weekly, about 15 minutes:
 - New query to build a page for: `bofu-keyword-research`, then `bofu-landing-page`
 - Off-site support: `authority-campaign`, `linkbuilding`
 - Orchestrated engagement plan: `bofu-playbook`
+- AI answer tracking and the ranked action Plan: `prompt-tracking`, `visibility-plan`

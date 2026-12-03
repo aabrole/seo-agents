@@ -21,8 +21,8 @@ launcher path. Never invoke bundled scripts with a bare Python interpreter.
 
 Comprehensive SEO analysis across all industries (SaaS, local services,
 e-commerce, publishers, agencies). Orchestrates 68 sub-skills (21 core + 1 framework
-integration + 2 extension mirrors + 32 masterlist additions + 12 fork originals) and
-18 sub-agents plus 10 GEO/AEO agents (28 agents in total). A separate optional Firecrawl extension is also installable
+integration + 2 extension mirrors + 32 masterlist additions + 16 fork originals) and
+18 sub-agents plus 12 GEO/AEO agents (30 agents in total). A separate optional Firecrawl extension is also installable
 (see "Optional Extensions" below).
 
 ## Quick Reference
@@ -211,10 +211,10 @@ Weighted aggregate of all categories:
 
 ## Sub-Skills
 
-This skill orchestrates 68 sub-skills (21 core + 1 framework integration + 2 extension
-mirrors + 32 masterlist additions + 12 fork originals). The orchestrator itself (`seo`)
-is the 69th in `skills/`, but does not orchestrate itself, so it is not enumerated below.
-Entries 25-56 are fork additions from `aabrole/aeo-seo-geo-masterlist` and entries 57-68
+This skill orchestrates 72 sub-skills (21 core + 1 framework integration + 2 extension
+mirrors + 32 masterlist additions + 16 fork originals). The orchestrator itself (`seo`)
+is the 73rd in `skills/`, but does not orchestrate itself, so it is not enumerated below.
+Entries 25-56 are fork additions from `aabrole/aeo-seo-geo-masterlist` and entries 57-72
 are original to this fork; they are standalone
 skills the model auto-routes to via their own trigger descriptions rather than
 `/seo` subcommands.
@@ -287,6 +287,10 @@ skills the model auto-routes to via their own trigger descriptions rather than
 66. **review-amplification** -- Turn genuine customer reviews into content for consideration-stage branded searches (fork original)
 67. **platform-seo** -- Rank for buying keywords inside Reddit and the app stores (fork original)
 68. **video-seo** -- Rank videos for buying keywords on YouTube, Shorts, Reels, and TikTok (fork original)
+69. **client-truth** -- Build the per-client source of facts, claims rules, voice, and approvals that every writing skill reads first (fork original)
+70. **prompt-tracking** -- Tracked prompt set, repeatable AI scans, and a local answer ledger reporting visibility, citation share, and cited sources (fork original)
+71. **visibility-plan** -- Research recorded AI answers into a ranked, evidence-backed Plan of actions with done and verified checks (fork original)
+72. **content-engine** -- Production line from Plan action to evidence brief, verified draft, publish, and effect check (fork original)
 
 ### Optional Extensions
 
@@ -327,7 +331,7 @@ For parallel analysis during audits:
 
 ### GEO/AEO subagents (fork additions)
 
-These back the `geo-audit` and `aeo-audit` orchestrator skills and are defined in
+These back the `geo-audit`, `aeo-audit`, `visibility-plan` and `content-engine` skills and are defined in
 `agents/geo-*.md` and `agents/aeo-*.md`:
 
 - geo-ai-visibility -- Citability, AI crawler access, brand presence scan
@@ -340,6 +344,8 @@ These back the `geo-audit` and `aeo-audit` orchestrator skills and are defined i
 - aeo-technical -- Infrastructure-level AI crawler access
 - aeo-content-eeat -- 80-item CORE-EEAT checklist
 - aeo-schema -- AEO priority schema validation and JSON-LD generation
+- aeo-answer-researcher -- Reads recorded AI answers and cited sources, proposes evidence-backed Plan actions
+- aeo-claim-verifier -- Checks every factual sentence in a draft against the evidence brief and client truth
 
 ## Error Handling
 

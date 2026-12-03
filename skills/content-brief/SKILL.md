@@ -9,7 +9,7 @@ A writer-ready content brief based on real SERP analysis. The agent Googles the 
 
 ## Input
 
-**Target keyword** (required). Optionally: business context if you want the brief tailored to a specific audience/tone.
+**Target keyword** (required). Optionally: business context if you want the brief tailored to a specific audience/tone. If the client has a `client-truth.md`, read it for audience, voice, and claims rules. When the brief is for a visibility Plan action, also take the action's target prompts and evidence, and add the evidence blocks from `content-engine/references/evidence-brief-template.md` (sources with recorded facts, evidence ids per outline section, the information gain).
 
 If the user didn't provide a keyword, ask for it before proceeding.
 
