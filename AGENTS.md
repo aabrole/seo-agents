@@ -54,8 +54,8 @@ in case a recipe needs a specific call.
 
 ## Overview
 
-Claude SEO is a Tier 4 SEO analysis skill with 73 sub-skills (21 core + 1 orchestrator +
-1 framework integration + 2 extension mirrors + 32 masterlist + 16 original), 30 agents (18 sub-agents: 15 core + 1 framework
+Claude SEO is a Tier 4 SEO analysis skill with 80 sub-skills (21 core + 1 orchestrator +
+1 framework integration + 2 extension mirrors + 32 masterlist + 23 original), 30 agents (18 sub-agents: 15 core + 1 framework
 integration + 2 extension mirrors; plus 12 GEO/AEO agents), and 54 Python execution scripts.
 
 ## Quick Reference
@@ -138,7 +138,7 @@ bash install.sh
 ## Architecture
 
 ```
-skills/                    # 73 sub-skills (auto-discovered)
+skills/                    # 80 sub-skills (auto-discovered)
   seo/SKILL.md            # Main orchestrator + routing
   seo-cluster/            # Semantic clustering (v1.9.0)
   seo-sxo/                # Search Experience Optimization (v1.9.0)

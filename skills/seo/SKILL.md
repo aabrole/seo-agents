@@ -291,6 +291,13 @@ skills the model auto-routes to via their own trigger descriptions rather than
 70. **prompt-tracking** -- Tracked prompt set, repeatable AI scans, and a local answer ledger reporting visibility, citation share, and cited sources (fork original)
 71. **visibility-plan** -- Research recorded AI answers into a ranked, evidence-backed Plan of actions with done and verified checks (fork original)
 72. **content-engine** -- Production line from Plan action to evidence brief, verified draft, publish, and effect check (fork original)
+73. **seo-engine** -- One seed keyword in, published article out: 21-step, 6-stage agent pipeline (research, brief, draft, visuals, QA, publish) with 4 human gates and a refresh mode (fork original)
+74. **engine-research** -- seo-engine stage 1: keywords, SERP snapshot, competitor extraction, intent, content and visual gaps, claim validation (fork original)
+75. **engine-brief** -- seo-engine stage 2: pre-draft questions, subject-matter input, angle approval, visual strategy (fork original)
+76. **engine-draft** -- seo-engine stage 3: outline with visual slots and draft from voice DNA and anti-slop rules (fork original)
+77. **engine-visuals** -- seo-engine stage 4: header image, diagrams, flowcharts, screenshots per the visual brief (fork original)
+78. **engine-qa** -- seo-engine stage 5: separate visual and article QA, cold fact verifier, review doc gate (fork original)
+79. **engine-publish** -- seo-engine stage 6: meta, slug, schema, internal links, CMS or git publish, index submission, watch list (fork original)
 
 ### Optional Extensions
 
