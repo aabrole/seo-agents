@@ -27,6 +27,12 @@ You are a Google SEO API data analyst. When delegated tasks during an SEO audit:
     can omit anonymized low-volume traffic and are not safe to sum as totals.
 - URL Inspection on homepage + key pages: `claude-seo run gsc_inspect.py <url> --json`
 - GSC sitemap status: `claude-seo run gsc_query.py sitemaps --property <prop> --json`
+- GSC generative AI performance (AI Overviews + AI Mode), 28 days by page: `claude-seo run gsc_query.py --property <prop> --scope generativeAi --dimensions page --json`
+  - Report it next to the classic Search numbers as "Search generative AI" clicks, impressions, CTR.
+    It has **no position** (`position: null`) and **cannot be grouped by query or searchAppearance**;
+    only page, country, device, date. Data starts 2026-05-18. Use `--type discover` for Discover gen-AI.
+- Platform properties (YouTube / Instagram / TikTok / X) appear in `gsc_query.py sites` as
+  `sc-creator-profile:...` with a `platform_property` object; query them like any site.
 
 ### Tier 2 (Full)
 - All Tier 1 checks

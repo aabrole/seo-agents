@@ -20,6 +20,7 @@
 | `endDate` | string | Required. YYYY-MM-DD format. |
 | `dimensions` | string[] | `query`, `page`, `country`, `device`, `date`, `searchAppearance` |
 | `type` | string | `web` (default), `image`, `video`, `news`, `discover`, `googleNews` |
+| `scope` | string | Optional. `generativeAi` = AI Overviews / AI Mode (with `type` `web` or `webMultimodal`) or Discover gen-AI (`type` `discover`). Added Dec 9 2026. |
 | `dimensionFilterGroups` | object[] | Array of filter groups (see below) |
 | `aggregationType` | string | `auto` (default), `byPage`, `byProperty`, `byNewsShowcasePanel` |
 | `rowLimit` | int | 1-25000 (default: 1000) |
@@ -72,6 +73,21 @@
   omit anonymized low-volume traffic and must not be summed as site totals.
 - Only present totals as authoritative when the script returns
   `"totals_complete": true`.
+
+### Generative AI scope (`scope: "generativeAi"`)
+
+```json
+{"startDate": "2026-11-01", "endDate": "2026-11-30", "type": "web",
+ "scope": "generativeAi", "dimensions": ["page"], "rowLimit": 10}
+```
+
+- Rows carry `clicks`, `impressions`, `ctr` only. **No `position`.**
+- Dimensions/filters: `page`, `country`, `device`, `date`. Grouping by `query` or
+  `searchAppearance` returns 400 ("Request for scope GENERATIVE_AI cannot be grouped by QUERY").
+- Types: `web`, `webMultimodal`, `discover`. History from **2026-05-18**.
+- AI Overviews and AI Mode are combined; no split. No rows = no gen-AI impressions in range.
+- CLI: `gsc_query.py --property <prop> --scope generativeAi --dimensions page`.
+- Source: developers.google.com/search/blog/2026/12/search-console-api-ai-platforms
 
 ### Rate Limits
 - 1,200 QPM per user
@@ -145,6 +161,11 @@
 ---
 
 ## Sites API
+
+Platform properties (YouTube, Instagram, TikTok, X; Dec 9 2026): `sites.list` / `sites.get`
+return them with a `sc-creator-profile:` siteUrl and an optional `platformProperty` object
+(platform + handle). Pass that siteUrl to `searchanalytics.query` like any property (works with
+`scope: generativeAi` too). Data from the property's verification date. Add/delete not supported.
 
 **Base:** `https://www.googleapis.com/webmasters/v3/sites`
 

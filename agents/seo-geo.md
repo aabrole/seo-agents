@@ -53,6 +53,21 @@ Only 11% of domains are cited by both ChatGPT and Google AI Overviews, so platfo
 
 If DataForSEO MCP tools are available, use `ai_optimization_chat_gpt_scraper` for live ChatGPT visibility and `ai_opt_llm_ment_search` for LLM mention tracking.
 
+## Google AI Overviews / AI Mode Performance (first-party data)
+
+Since Dec 9 2026 the Search Console API returns generative AI performance. When a GSC
+service account is configured, pull it instead of estimating AI Overview exposure:
+
+```bash
+claude-seo run gsc_query.py --property <prop> --scope generativeAi --dimensions page --json
+claude-seo run gsc_query.py --property <prop> --scope generativeAi --dimensions date --json
+```
+
+Clicks, impressions and CTR only (no position). Dimensions page, country, device, date only:
+there is no query-level breakdown. History starts 2026-05-18. AI Overviews and AI Mode are
+combined; the API does not split them. Compare against the same call without `--scope`
+to get the generative AI share of Search impressions and clicks per page.
+
 ## Output Format
 
 Provide a structured report with:
